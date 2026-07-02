@@ -55,6 +55,7 @@ services:
 
   postgres:
     image: postgres:16-alpine
+    platform: linux/amd64
     ports:
       - '5432:5432'
     environment:
@@ -73,6 +74,7 @@ services:
 
   redis:
     image: redis:7-alpine
+    platform: linux/amd64
     ports:
       - '6379:6379'
     command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru --appendonly yes

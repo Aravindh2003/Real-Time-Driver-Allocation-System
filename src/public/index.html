@@ -62,9 +62,9 @@
     .concurrency-config label { font-size: 13px; color: #8b949e; }
     .concurrency-config input, .concurrency-config select { background: #0d1117; border: 1px solid #30363d; color: #c9d1d9; padding: 6px 12px; border-radius: 6px; font-size: 13px; width: 80px; }
     
-    .results-bar { display: flex; height: 32px; border-radius: 6px; overflow: hidden; margin: 12px 0; }
-    .results-bar .segment { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; transition: width 0.5s; }
-    .results-bar .won { background: #3fb950; color: #0d1117; }
+    .results-bar { display: flex; height: 36px; border-radius: 6px; overflow: hidden; margin: 12px 0; }
+    .results-bar .segment { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; transition: width 0.5s; white-space: nowrap; padding: 0 8px; }
+    .results-bar .won { background: #3fb950; color: #0d1117; min-width: 80px; }
     .results-bar .lost { background: #1f6feb; color: #fff; }
     .results-bar .expired { background: #d29922; color: #0d1117; }
     .results-bar .error { background: #f85149; color: #fff; }
@@ -338,13 +338,13 @@
         document.getElementById('testResults').style.display = 'grid';
 
         const total = numDrivers;
-        document.getElementById('barWon').style.width = `${(won/total)*100}%`;
-        document.getElementById('barWon').textContent = won ? `WON: ${won}` : '';
-        document.getElementById('barLost').style.width = `${(lost/total)*100}%`;
+        document.getElementById('barWon').style.width = won ? `max(80px, ${(won/total)*100}%)` : '0';
+        document.getElementById('barWon').textContent = won ? `✅ WON: ${won}` : '';
+        document.getElementById('barLost').style.width = lost ? `${(lost/total)*100}%` : '0';
         document.getElementById('barLost').textContent = lost ? `LOST: ${lost}` : '';
-        document.getElementById('barExpired').style.width = `${(expired/total)*100}%`;
-        document.getElementById('barExpired').textContent = expired ? `EXP: ${expired}` : '';
-        document.getElementById('barError').style.width = `${(errors/total)*100}%`;
+        document.getElementById('barExpired').style.width = expired ? `${(expired/total)*100}%` : '0';
+        document.getElementById('barExpired').textContent = expired ? `EXPIRED: ${expired}` : '';
+        document.getElementById('barError').style.width = errors ? `${(errors/total)*100}%` : '0';
         document.getElementById('barError').textContent = errors ? `ERR: ${errors}` : '';
 
         document.getElementById('resWon').textContent = won;
