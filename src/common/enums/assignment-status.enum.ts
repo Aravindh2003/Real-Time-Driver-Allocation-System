@@ -1,0 +1,6 @@
+export enum AssignmentStatus {
+  PENDING = 'PENDING',
+  CONFIRMED = 'CONFIRMED',
+  DRIVER_EN_ROUTE = 'DRIVER_EN_ROUTE',
+  CANCELLED = 'CANCELLED',
+}

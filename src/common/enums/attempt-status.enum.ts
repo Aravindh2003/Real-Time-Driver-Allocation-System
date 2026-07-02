@@ -1,0 +1,7 @@
+export enum AttemptStatus {
+  IN_PROGRESS = 'IN_PROGRESS',
+  ACCEPTED = 'ACCEPTED',
+  TIMEOUT = 'TIMEOUT',
+  FAILED = 'FAILED',
+  CANCELLED = 'CANCELLED',
+}

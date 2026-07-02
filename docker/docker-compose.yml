@@ -1,0 +1,90 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.dev
+    ports:
+      - '3000:3000'
+    environment:
+      NODE_ENV: development
+      PORT: "3000"
+      HOST: 0.0.0.0
+      DATABASE_HOST: postgres
+      DATABASE_PORT: "5432"
+      DATABASE_NAME: ride_allocation
+      DATABASE_USER: app
+      DATABASE_PASSWORD: changeme
+      DATABASE_SSL: "false"
+      DATABASE_POOL_SIZE: "20"
+      DATABASE_LOGGING: "true"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ""
+      REDIS_DB: "0"
+      REDIS_KEY_PREFIX: "ra:"
+      ALLOCATION_ACCEPTANCE_WINDOW_MS: "30000"
+      ALLOCATION_MAX_RETRY_ATTEMPTS: "3"
+      ALLOCATION_RETRY_BACKOFF_BASE_MS: "5000"
+      ALLOCATION_RETRY_BACKOFF_MULTIPLIER: "1.5"
+      ALLOCATION_RETRY_BACKOFF_MAX_MS: "30000"
+      ALLOCATION_SEARCH_RADIUS_KM: "5"
+      ALLOCATION_SEARCH_RADIUS_EXPANSION_KM: "2"
+      ALLOCATION_MAX_SEARCH_RADIUS_KM: "20"
+      ALLOCATION_MAX_DRIVERS_TO_NOTIFY: "10"
+      ALLOCATION_MAX_RIDE_LIFETIME_MS: "300000"
+      ALLOCATION_NOTIFICATION_TTL_MS: "30000"
+      ALLOCATION_EXCLUDE_PREVIOUSLY_NOTIFIED: "true"
+      LOG_LEVEL: debug
+      RATE_LIMIT_TTL: "60"
+      RATE_LIMIT_MAX: "100"
+    volumes:
+      - ../src:/app/src
+      - ../scripts:/app/scripts
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'wget', '--no-verbose', '--tries=1', '--spider', 'http://localhost:3000/api/v1/health']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_DB: ride_allocation
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: changeme
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U app -d ride_allocation']
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - '6379:6379'
+    command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru --appendonly yes
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:

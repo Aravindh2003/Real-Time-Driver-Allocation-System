@@ -1,0 +1,32 @@
+export enum RideStatus {
+  REQUESTED = 'REQUESTED',
+  SEARCHING = 'SEARCHING',
+  NOTIFYING = 'NOTIFYING',
+  WAITING_FOR_ACCEPTANCE = 'WAITING_FOR_ACCEPTANCE',
+  ASSIGNING = 'ASSIGNING',
+  ASSIGNED = 'ASSIGNED',
+  DRIVER_EN_ROUTE = 'DRIVER_EN_ROUTE',
+  TIMEOUT = 'TIMEOUT',
+  RETRYING = 'RETRYING',
+  CANCELLED = 'CANCELLED',
+  FAILED = 'FAILED',
+  EXPIRED = 'EXPIRED',
+}
+
+export const TERMINAL_RIDE_STATUSES: ReadonlySet<RideStatus> = new Set([
+  RideStatus.ASSIGNED,
+  RideStatus.CANCELLED,
+  RideStatus.FAILED,
+  RideStatus.EXPIRED,
+]);
+
+export const ACTIVE_RIDE_STATUSES: ReadonlySet<RideStatus> = new Set([
+  RideStatus.REQUESTED,
+  RideStatus.SEARCHING,
+  RideStatus.NOTIFYING,
+  RideStatus.WAITING_FOR_ACCEPTANCE,
+  RideStatus.ASSIGNING,
+  RideStatus.DRIVER_EN_ROUTE,
+  RideStatus.TIMEOUT,
+  RideStatus.RETRYING,
+]);

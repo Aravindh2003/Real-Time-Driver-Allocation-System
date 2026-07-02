@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Build
+dist/
+
+# Coverage
+coverage/
+
+# Environment
+.env
+.env.local
+.env.production
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# TypeORM
+ormconfig.json
+
+# Docker volumes
+pgdata/
+redisdata/
+
+# Temporary files
+*.tmp
+*.bak
+.tsbuildinfo
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Submission docs (separate from repo)
+WRITE-UP.md

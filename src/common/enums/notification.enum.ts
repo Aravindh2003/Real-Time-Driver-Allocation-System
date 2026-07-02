@@ -1,0 +1,15 @@
+export enum NotificationStatus {
+  PENDING = 'PENDING',
+  SENT = 'SENT',
+  DELIVERED = 'DELIVERED',
+  FAILED = 'FAILED',
+  EXPIRED = 'EXPIRED',
+  RESPONDED = 'RESPONDED',
+}
+
+export enum NotificationType {
+  RIDE_OFFER = 'RIDE_OFFER',
+  RIDE_CANCELLED = 'RIDE_CANCELLED',
+  RIDE_ASSIGNED = 'RIDE_ASSIGNED',
+  OFFER_EXPIRED = 'OFFER_EXPIRED',
+}
